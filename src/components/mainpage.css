@@ -1,56 +1,145 @@
 .mainPage {
-    width: 100vw;
+    position: relative;
+    height: 100%;
+    display: flex;
     overflow: hidden;
 }
 
-.mainRow {
-    display: flex;
-    flex-direction: row;
-    align-items: space;
-    justify-content: space-between;
-    height: 100vh;
-}
-
 .mainImage {
-    height: 100vh;
+    height: 100%;
+    flex-shrink: 0;
 }
 
-.textDiv {
-    min-width: 300px;
-    max-width: 1500px;
-
+/*
+ * Short bio: the two spacers share the free space, so the content sits centred.
+ * Full bio: the spacers collapse and the body takes their place, which slides the
+ * header to the top and grows the text down to just above the nav.
+ */
+.bioColumn {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    margin: auto;
+    padding: 32px clamp(20px, 4vw, 64px) var(--nav-clearance);
+    box-sizing: border-box;
 
+    --bio-transition: 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.bioSpacer {
+    flex: 1 1 0;
+    transition: flex-grow var(--bio-transition);
+}
+
+.bioBody {
+    position: relative;
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: flex-grow var(--bio-transition);
+}
+
+.expanded {
+    .bioSpacer {
+        flex-grow: 0;
+    }
+
+    .bioBody {
+        flex-grow: 1;
+    }
+}
+
+.bioHeader {
     h1 {
-        font-size:80px;
-        margin: 0 0 0 0;
+        font-size: clamp(36px, 5.5vw, 80px);
+        line-height: 1.1;
+        margin: 0;
     }
+
     h2 {
-        font-size: 40px;
-        margin: 0;
+        font-size: clamp(18px, 2.6vw, 40px);
+        margin: 0.2em 0 0.6em;
     }
-    p {
-        min-width: 40%;
-        max-width: 80%;
-        font-size: 30px;
-        margin: 0;
-    }
+}
+
+/*
+ * Both bios stay mounted and cross-fade. The short bio keeps its space in the layout
+ * so the body's size never jumps; the long bio is absolutely positioned on top of it.
+ */
+.shortBio {
+    max-width: 30em;
+    font-size: clamp(16px, 0.6rem + 1.3vw, 30px);
+    line-height: 1.45;
+    margin: 0;
+    transition: opacity 300ms ease-out 200ms;
 }
 
 .longBio {
-    width: 40%;
-    height: 60%;
-    overflow-y: scroll;
-    font-size: 30px;
-    margin:auto;
+    position: absolute;
+    inset: 0;
+    max-width: 42em;
+    margin: 0 auto;
+    overflow-y: auto;
+    padding-right: 8px;
+    text-align: left;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 200ms, transform 200ms, visibility 0s 200ms;
+
+    p {
+        font-size: clamp(16px, 0.7rem + 0.6vw, 22px);
+        line-height: 1.6;
+        margin: 0 0 1em;
+    }
 }
 
-.toggleableRow {
-    margin: auto;
-    display: flex;
-    justify-content: center;
+.expanded {
+    .shortBio {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms, visibility 0s 200ms;
+    }
+
+    .longBio {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 500ms ease-out 250ms, transform 500ms ease-out 250ms, visibility 0s;
+    }
+}
+
+.bioColumn .buttonDiv {
+    flex-shrink: 0;
+}
+
+/* Narrow or portrait screens: the photo becomes a dimmed backdrop behind the text */
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+    .mainImage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        object-fit: cover;
+        opacity: 0.25;
+    }
+
+    .bioColumn {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bioSpacer, .bioBody {
+        transition: none;
+    }
+
+    .shortBio, .longBio {
+        transition: none !important;
+    }
 }

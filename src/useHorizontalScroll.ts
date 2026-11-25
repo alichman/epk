@@ -1,6 +1,6 @@
-import { useRef, useEffect, Ref } from "react";
+import { useRef, useEffect } from "react";
 
-export function useHorizontalScroll<T extends HTMLElement>() {
+export function useHorizontalScroll<T extends HTMLElement = HTMLDivElement>() {
     const elRef = useRef<T>(null);
   
     useEffect(() => {
@@ -20,5 +20,5 @@ export function useHorizontalScroll<T extends HTMLElement>() {
       };
     }, []);
   
-    return elRef as Ref<HTMLDivElement>;
+    return elRef;
   }

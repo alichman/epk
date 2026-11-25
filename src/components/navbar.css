@@ -1,0 +1,115 @@
+.siteNav {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    max-width: calc(100vw - 48px);
+    z-index: 10;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+
+    background-color: rgba(9, 12, 23, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+}
+
+.navLinks {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0 6px;
+}
+
+.navLink {
+    position: relative;
+    padding: 14px 14px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    color: rgba(255, 255, 255, 0.55);
+    font-family: gowun, serif;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 150ms;
+
+    &:hover, &:focus-visible {
+        color: white;
+    }
+
+    &.active {
+        color: white;
+    }
+
+    &.active::after {
+        content: '';
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 9px;
+        height: 1px;
+        background-color: rgb(110, 140, 230);
+    }
+}
+
+.navContact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+    a {
+        display: flex;
+        color: rgba(255, 255, 255, 0.55);
+        transition: color 150ms;
+
+        &:hover, &:focus-visible {
+            color: white;
+        }
+    }
+
+    svg {
+        height: 16px;
+        width: auto;
+        fill: currentColor;
+    }
+}
+
+@media (max-width: 640px) {
+    .siteNav {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+    }
+
+    .navLinks {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navLink {
+        padding: 12px 8px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+
+        &.active::after {
+            left: 8px;
+            right: 8px;
+            bottom: 7px;
+        }
+    }
+
+    .navContact {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+}

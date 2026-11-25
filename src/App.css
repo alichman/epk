@@ -1,9 +1,3 @@
-.App {
-  text-align: center;
-  
-
-}
-
 @font-face {
   font-family: 'gowun';
   src: url(./fonts/GowunDodum-Regular.ttf) format('truetype');
@@ -12,24 +6,27 @@
 h1, h2, p {
   color: white;
   font-family: gowun, serif;
-} 
-
-.navbar-h {
-  margin-left: 20px;
-  width: 100vw;
-  position: absolute;
-  bottom: 0;
-  display: flex;
 }
 
-.navbar-v {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+:root {
+  /* Space pages leave at the bottom so content clears the floating nav */
+  --nav-clearance: 100px;
 }
 
-.navAndContent-v {
-  display: flex;
-  flex-direction: row-reverse;
+@media (max-width: 640px) {
+  :root {
+    --nav-clearance: 130px;
+  }
+}
+
+.App {
+  height: 100%;
+  text-align: center;
+}
+
+/* Every page fills the whole viewport; the nav floats over the bottom-left corner */
+.page {
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
 }

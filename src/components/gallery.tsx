@@ -1,7 +1,6 @@
-import React, { Ref } from 'react'
 import '../App.css'
 import './gallery.css'
-import { useHorizontalScroll } from '../useHorizontalScroll'
+import ScrollRow from './scrollrow'
 
 const videoLinks = [
     'https://www.youtube.com/embed/AD6l7H4aQoc',
@@ -9,41 +8,20 @@ const videoLinks = [
     "https://www.youtube.com/embed/vcFYGnL9fhU",
 ]
 
-type MediaFile = {
-    src: string;
-    type: 'image' | 'video'
-}
+const images = Object.values(
+    import.meta.glob<string>('../assets/gallery/*.{png,jpg,jpeg,gif}', { eager: true, import: 'default' })
+);
 
-const importMedia = (): MediaFile[] => {
-    // @ts-ignore to ignore TS error for require.context
-    const context = require.context('../assets/gallery', false, /\.(png|jpe?g|gif|mp4|webm)$/);
-
-    return context.keys().map((key: string): MediaFile => {
-        const src = context(key);
-        const ext = key.split('.').pop()?.toLowerCase();
-        const isVideo = ext === 'mp4' || ext === 'webm';
-        return {
-        src,
-        type: isVideo ? 'video' : 'image',
-        };
-    });
-};
-
-const mediaFiles = importMedia();
-
-export default function () {
-    const upperSF = useHorizontalScroll();
-    const lowerSF = useHorizontalScroll();
-
+export default function Gallery() {
     return <div className='galleryMain'>
         <h1>Gallery</h1>
-        <div className='galleryGrid' ref={upperSF}>
-            {mediaFiles.filter((v) => v.type === 'image').map((file, index) =>
-                <img key={index} src={file.src} alt={`media-${index}`} />
-            )}   
-        </div>
-        <div className='galleryGrid' ref={lowerSF}>
-        {videoLinks.map((url) => <iframe width="420" height="315" src={url}/>)}
-        </div>
+        <ScrollRow label='Photos' arrows={false}>
+            {images.map((src, index) =>
+                <img key={src} src={src} alt={`Gallery ${index + 1}`} />
+            )}
+        </ScrollRow>
+        <ScrollRow label='Videos'>
+            {videoLinks.map((url, index) => <iframe key={url} title={`Gallery video ${index + 1}`} src={url}/>)}
+        </ScrollRow>
     </div>
 }

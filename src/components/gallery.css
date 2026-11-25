@@ -1,26 +1,40 @@
 .galleryMain {
-    height: 90vh;
-    width: 100vw;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 20px var(--nav-clearance);
+
+    h1 {
+        margin: 24px 0 8px;
+    }
+
+    .scrollRow {
+        flex: 1;
+    }
+
+    img, iframe {
+        height: 100%;
+    }
+
+    iframe {
+        aspect-ratio: 16 / 9;
+        border: 0;
+    }
 }
 
-.galleryGrid {
-    margin: 20px;
-    display: flex;
-    overflow-x: scroll;
-    overflow-y: hidden;
-    height: 35vh;
 
-    img {
-        height: 100%;
-        margin-left: 20px;
-    }
-    video, iframe{
-        height: 100%;
-        width: 62vh
-    }
+/* Mobile: each video spans the full width at 16:9 rather than filling the row's height */
+@media (max-width: 640px) {
+    .galleryMain {
+        .scrollRow:has(iframe) {
+            flex: 0 0 auto;
+        }
 
-    
-    h1 {
-        top: 0;
+        iframe {
+            width: 100%;
+            height: auto;
+        }
     }
 }

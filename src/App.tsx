@@ -1,32 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 import MainPage from './components/mainpage';
-import Button from './components/button';
 import Gallery from './components/gallery';
 import Music from './components/music';
-import Placeholder from './components/placeholder';
 import Assets from './components/assets';
-import Contact from './components/contact';
+import Navbar from './components/navbar';
+
+const pages = [
+  { title: 'Bio', component: MainPage },
+  { title: 'Gallery', component: Gallery },
+  { title: 'Discography', component: Music },
+  // { title: 'Upcoming Shows', component: Placeholder },
+  // { title: 'Accolades and Press', component: Placeholder },
+  { title: 'Assets', component: Assets },
+];
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [cPageIndex, setCPageIndex] = useState(0);
-  const currentPage = useMemo(() => [<MainPage/>, <Gallery/>, <Music/>, null, null, <Assets/>][cPageIndex], [cPageIndex]);
+  const CurrentPage = pages[cPageIndex].component;
 
   return (
     <div className="App">
-      <div className= {'navAndContent-h'} >
-        {currentPage ?? <Placeholder/>}
-        <div className={'navbar-h'}>
-          <Button text='Bio' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={0}/>
-          <Button text='Gallery' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={1}/>
-          <Button text='Discography' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={2}/>
-          <Button text='Upcoming Shows' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={3}/>
-          <Button text='Accolades and Press' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={4}/>
-          <Button text='Assets' currentIndex={cPageIndex} stateSetter={setCPageIndex} buttonIndex={5}/>
-        </div>
-      </div>
-      <Contact/>
+      <main className="page">
+        <CurrentPage/>
+      </main>
+      <Navbar titles={pages.map(({ title }) => title)} currentIndex={cPageIndex} onSelect={setCPageIndex}/>
     </div>
   );
 }

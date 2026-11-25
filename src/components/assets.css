@@ -1,0 +1,33 @@
+.assetsMain {
+    box-sizing: border-box;
+    padding: 0 20px var(--nav-clearance);
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .assetLink {
+        display: inline-block;
+        max-width: 100%;
+        cursor: zoom-in;
+        text-decoration: none;
+    }
+
+    .assetHint {
+        display: block;
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.55);
+        font-family: gowun, serif;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: color 150ms;
+    }
+
+    .assetLink:hover .assetHint, .assetLink:focus-visible .assetHint {
+        color: white;
+    }
+}
