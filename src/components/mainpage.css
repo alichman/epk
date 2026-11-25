@@ -11,9 +11,11 @@
 }
 
 /*
- * Short bio: the two spacers share the free space, so the content sits centred.
- * Full bio: the spacers collapse and the body takes their place, which slides the
- * header to the top and grows the text down to just above the nav.
+ * The spacers share the free space, so the content always sits centred. The body's
+ * height animates between the measured heights of the two bios (--short-bio-height
+ * and --long-bio-height, set from mainpage.tsx). When the long bio doesn't fit, the
+ * body shrinks to the available space and the spacers collapse, pinning the header
+ * to the top and the button just above the nav.
  */
 .bioColumn {
     flex: 1;
@@ -29,28 +31,21 @@
 
 .bioSpacer {
     flex: 1 1 0;
-    transition: flex-grow var(--bio-transition);
 }
 
 .bioBody {
     position: relative;
-    flex: 0 1 auto;
+    flex: 0 1 var(--short-bio-height, auto);
     min-height: 0;
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: flex-grow var(--bio-transition);
+    transition: flex-basis var(--bio-transition);
 }
 
-.expanded {
-    .bioSpacer {
-        flex-grow: 0;
-    }
-
-    .bioBody {
-        flex-grow: 1;
-    }
+.expanded .bioBody {
+    flex-basis: var(--long-bio-height, auto);
 }
 
 .bioHeader {
@@ -97,6 +92,10 @@
         line-height: 1.6;
         margin: 0 0 1em;
     }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
 }
 
 .expanded {
@@ -135,7 +134,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bioSpacer, .bioBody {
+    .bioBody {
         transition: none;
     }
 
