@@ -37,29 +37,27 @@ export default function MainPage () {
             </header>
             <div className='bioBody'>
                 <p className='shortBio' aria-hidden={fullBio} ref={shortBioRef}>
-                    A pianist for 14 years, a saxophonist for 11, and a guitarist for 6, Andrew possesses a wide range
-                    of sound. He has performed in settings varying from military marching bands to university indie bands.
-                    He now plays with Whatever You Say, a Guelph-based indie rock band.
+                    A pianist for 14 years and a saxophonist for 11, Andrew possesses a wide range
+                    of sound. He has performed in settings varying from military marching bands to university ensembles.
+                    Andrew formed Whatever You Say - a Guelph-based indie band, and currently participates in various jazz projects.
                 </p>
                 <div className='longBio' aria-hidden={!fullBio}>
                     <div ref={longBioContentRef}>
-                        <p>
-                            A heart for jazz and an education in classical music are the weapons of choice for Andrew Lichmanov.<br/>
-                            A multi-instrumentalist, Andrew puts together groovy, melodic pieces in the form of electro-swing.
-                        </p>
-                        <p>
-                            Andrew’s path to musical composition began thirteen years ago, in a most common way - His musical parents,
-                            and their insistence on their child attending piano lessons. Though not yet in his element, Andrew found his
-                            spark in a different direction - Jazz. And while Andrew was fond of playing ragtime on the piano, he set his
-                            sights on the saxophone.
-                        </p>
-                        <p>
-                            Thus began Andrew’s journey toward becoming a one man band. As he performed in school
-                            orchestras, military marching bands, and eventually with a local russian-rock band in Richmond Hill by the name of
-                            KingWest, the collection of instruments under his belt, both string and horn, developed alongside his love of
-                            musical composition. Andrew draws from this diverse experience to mesh various musical styles into a unique
-                            blend of cultures, glued together with swing and vibes. Currently, Andrew is the saxophonist for Guelph-based band Whatever You Say.
-                        </p>
+                        Andrew began playing piano at age 7, eventually reaching level 9 in the Royal Conservatory of
+                        Music. At age 10 he switched his focus to the saxophone, which remains his primary instrument to this
+                        day.<br/><br/>
+                        He first performed in his elementary school's saxophone quartet, later moving to the Aurora High
+                        School jazz band. Along the way, Andrew also performed with the Queens York Rangers Army Cadet Marching
+                        Band for 6 years, eventually leading it as its Drum Major. On his own time, he would also perform and record
+                        with the Richmond Hill-based rock band KingWest.<br/><br/>
+                        After reaching level 7 in RCM on the saxophone, Andrew pivoted to a jazz education, first
+                        through private lessons, and later through the University of Guelph's Music Minor program.
+                        There, he also explored an education in jazz guitar.<br/><br/>
+                        At the University of Guelph, Andrew formed the indie band Whatever You Say, and performed multiple times
+                        at university events. He also performed in campus events with local bands Defenestration and Emerald Whale,
+                        as well as a variety of jazz projects and the Guelph Symphony Youth Orchestra.<br/><br/>
+                        In the present, Andrew frequently performs with the Joe Walsh Jazz Experience and other jazz ensembles
+                        at the University of Guelph Bullring.
                     </div>
                 </div>
             </div>
